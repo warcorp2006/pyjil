@@ -27,6 +27,12 @@ python -m venv .venv
 .\.venv\Scripts\python -m pip install -r requirements.txt
 ```
 
+If you want developer tools (type checking, pre-commit hooks):
+
+```powershell
+.\.venv\Scripts\python -m pip install -r requirements-dev.txt
+```
+
 2. (VS Code) Select the workspace interpreter:
 
 - Open Command Palette (Ctrl+Shift+P) → `Python: Select Interpreter` → choose `.venv\Scripts\python.exe`.

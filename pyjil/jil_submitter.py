@@ -2,7 +2,7 @@ import subprocess
 from typing import Tuple, Optional, List, Union
 
 from .jil_models import BaseJob
-from .jil_renderer import JILRenderer
+from .jil_renderer_clean import JILRenderer
 
 # --- Custom Exceptions for Robust Error Handling ---
 
