@@ -1,5 +1,5 @@
 from typing import Optional, Dict, Any
-from pydantic import BaseModel, Field, ValidationError
+from pydantic import BaseModel, Field
 
 # --- DSL Core: JIL Condition Builder ---
 
@@ -40,6 +40,10 @@ class JILCondition:
         """Returns the final JIL-formatted condition string."""
         return self.expression_string
 
+    def __str__(self) -> str:
+        """String form of the condition (same as repr)."""
+        return self.expression_string
+
 # --- Base Model and Job Definitions ---
 
 class BaseJob(BaseModel):
@@ -61,6 +65,15 @@ class BaseJob(BaseModel):
     std_err_file: Optional[str] = None
     alarm_if_fail: Optional[int] = None
     n_retrys: Optional[int] = None  # [5]
+
+    @property
+    def retries(self) -> Optional[int]:
+        """Backwards-compatible property name for `n_retrys` spelled correctly.
+
+        Prefer using `n_retrys` for compatibility with existing data, but new
+        code can read `retries`.
+        """
+        return self.n_retrys
 
     # Model configuration for extra fields
     model_config = {
