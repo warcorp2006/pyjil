@@ -16,3 +16,28 @@ Or after installing, run the module or import `greet`:
 from pyjil import greet
 print(greet("Alice"))
 ```
+
+Developer setup
+---------------
+
+1. Create a virtual environment and install dependencies:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python -m pip install -r requirements.txt
+```
+
+2. (VS Code) Select the workspace interpreter:
+
+- Open Command Palette (Ctrl+Shift+P) → `Python: Select Interpreter` → choose `.venv\Scripts\python.exe`.
+- Reload the window (Developer: Reload Window) so Pylance reindexes installed packages.
+
+3. Run tests:
+
+```powershell
+.\.venv\Scripts\python -m pytest -q
+```
+
+Notes
+- The workspace includes `.vscode/settings.json` that points VS Code to `.venv` by default.
+

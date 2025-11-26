@@ -64,8 +64,11 @@ class BaseJob(BaseModel):
 
     # Model configuration for extra fields
     model_config = {
-        "extra": "forbid", # Prevents accidental typos in common attributes
-        "populate_by_name": True
+        # Prevents accidental typos in common attributes
+        "extra": "forbid",
+        # Allow arbitrary/non-pydantic types (like JILCondition) in fields
+        "arbitrary_types_allowed": True,
+        "populate_by_name": True,
     }
     
     def to_jil_attributes(self) -> Dict[str, Any]:
