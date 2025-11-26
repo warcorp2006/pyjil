@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pyjil"
+version = "0.1.0"
+description = "Tiny example package"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+	"pydantic>=2.0,<3.0",
+]
+
+[project.scripts]
+pyjil = "pyjil.main:main"
